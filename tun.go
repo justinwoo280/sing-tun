@@ -117,6 +117,8 @@ type Options struct {
 	// No work for TCP, do not use.
 	_TXChecksumOffload bool
 
+	autoRedirectIPTablesDNS bool
+
 	// For library usages.
 	EXP_DisableDNSHijack      bool
 	EXP_ExternalConfiguration bool
@@ -144,7 +146,7 @@ func (o *Options) DNSModeOrDefault() string {
 }
 
 func (o *Options) AutoRedirectOutputMarkOrDefault() uint32 {
-	return effectiveMark(o.AutoRedirectOutputMark, DefaultAutoRedirectOutputMark)
+	return effectiveMark(o.AutoRedirectOutputMark, DefaultAutoRedirectOutputMark, DefaultAutoRedirectOutputMarkAndroid)
 }
 
 func (o *Options) DNSServerAddress() ([]netip.Addr, error) {

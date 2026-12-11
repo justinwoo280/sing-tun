@@ -7,11 +7,11 @@ For Linux, Windows, macOS and iOS.
 ## lwIP fork
 
 The [`lwip` branch](https://github.com/justinwoo280/sing-tun/tree/lwip) adds an optional
-[sing-lwip](https://github.com/justinwoo280/sing-lwip) backend. It is based on upstream
-`dev` at [`1a13df1`](https://github.com/SagerNet/sing-tun/commit/1a13df1ac21f721794985aab631a56cf96683fef),
-which includes `main` through `adc31e2`. The previous dev snapshot was `5b0a1a7`;
-upstream rebased that history, so this integration replays the fork delta while
-retaining both published histories as merge parents.
+[sing-lwip](https://github.com/justinwoo280/sing-lwip) backend. It is synchronized with
+upstream `dev` at [`5f062b6`](https://github.com/SagerNet/sing-tun/commit/5f062b6),
+which includes `main` through [`9920e84`](https://github.com/SagerNet/sing-tun/commit/9920e84).
+The previous integrated dev snapshot was `1a13df1`; the lwIP backend is re-adapted on
+top of the current Go stack, redirect, TUN and NAT interfaces.
 The upstream `main` and `dev` branches serve as synchronization references; fork
 integration commits live on `lwip`.
 
