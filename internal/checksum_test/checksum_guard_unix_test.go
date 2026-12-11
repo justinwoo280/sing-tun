@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/sagernet/sing-tun/gtcpip/checksum"
+
 	"golang.org/x/sys/unix"
 )
 
@@ -29,7 +30,7 @@ func TestChecksumGuardPages(t *testing.T) {
 		data[i] = byte(i*37 + 11)
 	}
 	lengths := []int{1500, 9000, 65535, 65536}
-	for n := 0; n <= 256; n++ {
+	for n := range 257 {
 		lengths = append(lengths, n)
 	}
 	for _, n := range lengths {

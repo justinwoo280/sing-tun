@@ -25,7 +25,7 @@ func referenceChecksum(p []byte, initial uint16) uint16 {
 
 func TestChecksumBoundaries(t *testing.T) {
 	data := make([]byte, (2<<20)+128)
-	for pattern := 0; pattern < 3; pattern++ {
+	for pattern := range 3 {
 		var state uint32 = 0x12345678
 		for i := range data {
 			state ^= state << 13
@@ -41,11 +41,11 @@ func TestChecksumBoundaries(t *testing.T) {
 			}
 		}
 		lengths := []int{1200, 1500, 9000, 32767, 32768, 65534, 65535, 65536, (1 << 20) - 1, 1 << 20, (1 << 20) + 1, (2 << 20) + 1}
-		for n := 0; n <= 256; n++ {
+		for n := range 257 {
 			lengths = append(lengths, n)
 		}
 		for _, n := range lengths {
-			for offset := 0; offset < 32; offset++ {
+			for offset := range 32 {
 				p := data[offset : offset+n : offset+n]
 				for _, initial := range []uint16{0, 1, 0x5a93, 65535} {
 					want := referenceChecksum(p, initial)
